@@ -1,0 +1,255 @@
+.forecast-container {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 16px;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 0;
+}
+
+.forecast-day {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  border-radius: 20px;
+  padding: 20px 16px;
+  text-align: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.forecast-day::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.forecast-day:hover::before {
+  opacity: 1;
+}
+
+.forecast-day:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.day-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: #e2e8f0;
+  margin-bottom: 12px;
+  text-transform: capitalize;
+}
+
+.forecast-day:first-child .day-name {
+  color: #60a5fa;
+  font-weight: 600;
+}
+
+.forecast-day:nth-child(2) .day-name {
+  color: #34d399;
+  font-weight: 600;
+}
+
+.day-icon-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.day-icon {
+  font-size: 32px;
+  margin-bottom: 8px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transition: all 0.3s ease;
+}
+
+.forecast-day:hover .day-icon {
+  transform: scale(1.1);
+}
+
+.rain-indicator {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  opacity: 0.8;
+}
+
+.rain-drops {
+  font-size: 12px;
+  animation: rainDrop 2s infinite ease-in-out;
+}
+
+@keyframes rainDrop {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(2px) scale(1.1);
+    opacity: 1;
+  }
+}
+
+.day-temps {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.high-temp {
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.low-temp {
+  font-size: 14px;
+  font-weight: 400;
+  color: #94a3b8;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .forecast-container {
+    gap: 12px;
+  }
+  
+  .forecast-day {
+    padding: 16px 12px;
+  }
+  
+  .day-icon {
+    font-size: 28px;
+  }
+  
+  .high-temp {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  .forecast-container {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0 16px;
+  }
+  
+  .forecast-day {
+    padding: 14px 10px;
+    border-radius: 16px;
+  }
+  
+  .day-name {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  
+  .day-icon {
+    font-size: 24px;
+    margin-bottom: 6px;
+  }
+  
+  .high-temp {
+    font-size: 15px;
+  }
+  
+  .low-temp {
+    font-size: 13px;
+  }
+  
+  /* Show only first 4 days on tablets */
+  .forecast-day:nth-child(n+5) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .forecast-container {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0 12px;
+  }
+  
+  .forecast-day {
+    padding: 12px 8px;
+    border-radius: 14px;
+  }
+  
+  .day-name {
+    font-size: 12px;
+    margin-bottom: 8px;
+  }
+  
+  .day-icon {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  
+  .high-temp {
+    font-size: 14px;
+  }
+  
+  .low-temp {
+    font-size: 12px;
+  }
+  
+  .rain-indicator {
+    top: -2px;
+    right: -2px;
+  }
+  
+  .rain-drops {
+    font-size: 10px;
+  }
+  
+  /* Show only first 3 days on mobile */
+  .forecast-day:nth-child(n+4) {
+    display: none;
+  }
+}
+
+/* Special styling for today and tomorrow */
+.forecast-day:first-child {
+  background: linear-gradient(135deg, rgba(96, 165, 250, 0.2) 0%, rgba(59, 130, 246, 0.1) 100%);
+  border-color: rgba(96, 165, 250, 0.3);
+}
+
+.forecast-day:nth-child(2) {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.2) 0%, rgba(16, 185, 129, 0.1) 100%);
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+/* Animation for forecast cards */
+.forecast-day {
+  animation: slideInUp 0.6s ease-out forwards;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.forecast-day:nth-child(1) { animation-delay: 0.1s; }
+.forecast-day:nth-child(2) { animation-delay: 0.2s; }
+.forecast-day:nth-child(3) { animation-delay: 0.3s; }
+.forecast-day:nth-child(4) { animation-delay: 0.4s; }
+.forecast-day:nth-child(5) { animation-delay: 0.5s; }
+.forecast-day:nth-child(6) { animation-delay: 0.6s; }
+.forecast-day:nth-child(7) { animation-delay: 0.7s; }
+
+@keyframes slideInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
